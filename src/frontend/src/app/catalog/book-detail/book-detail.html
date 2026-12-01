@@ -27,8 +27,12 @@
             <!-- "condition ? A : B" means "if the condition is true show A, otherwise show B" -->
             <p class="muted">{{ book.stockQuantity > 0 ? book.stockQuantity + ' copies in stock ' : 'Sold out' }}</p>
 
-            <!-- (click) runs remove(book) in book-detail.ts -->
+            <!--
+              Edit: a link to /books/5/edit (the pieces are joined with "/").
+              Delete: (click) runs remove(book) in book-detail.ts
+            -->
             <div class="actions">
+                <a class="btn" [routerLink]="['/books', book.id, 'edit']">Edit Book</a>
                 <button class="btn btn-danger" type="button" (click)="remove(book)">Delete Book</button>
             </div>
         </div>

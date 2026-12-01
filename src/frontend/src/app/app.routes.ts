@@ -28,7 +28,13 @@ export const routes: Routes = [
     title: 'Add a book',
     loadComponent: () => import('./catalog/book-form/book-form').then((m) => m.BookForm),
   },
-  // One book: /books/5   (":id" is a placeholder; the page reads the 5 from the URL)
+  // Edit a book: /books/5/edit  (the SAME form component as "Add a book"; it notices the id and switches to edit mode)
+  {
+    path: 'books/:id/edit',
+    title: 'Edit book',
+    loadComponent: () => import('./catalog/book-form/book-form').then((m) => m.BookForm),
+  },
+  // One book: /books/5  (":id" is a placeholder; the page reads the 5 from the URL)
   {
     path: 'books/:id',
     title: 'Book details',

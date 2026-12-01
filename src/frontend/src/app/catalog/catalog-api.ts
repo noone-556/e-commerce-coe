@@ -70,6 +70,13 @@ export class CatalogApi {
         return this.http.post<Book>('/api/products', book);
     }
 
+    // PUT /api/products/5 with the book's NEW details as the body.
+    // PUT means "replace this book's details with these", so we always send ALL the fields.
+    // The backend replies 200 OK with the updated book.
+    updateBook(id: number, book: BookRequest) {
+        return this.http.put<Book>(`/api/products/${id}`, book);
+    }
+
     // DELETE /api/products/5
     // <void> = we expect no data back (the backend replies 204 No Content).
     deleteBook(id: number) {
