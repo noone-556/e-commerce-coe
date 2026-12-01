@@ -34,6 +34,9 @@ h1 {
   color: var(--primary-dark);
 }
 
+// The Edit and Delete buttons side by side, with a gap between them
 .actions {
+  display: flex;
+  gap: 12px;
   margin-top: 24px;
 }

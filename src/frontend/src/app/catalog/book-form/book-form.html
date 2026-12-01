@@ -1,9 +1,23 @@
-<!-- ADD-A-BOOK PAGE template (its logic is in book-form.ts) -->
+<!-- ADD-A-BOOK and EDIT-A-BOOK PAGE template (its logic is in book-form.ts). isEdit decides which texts to show. -->
 
-<a class="back-link" routerLink="/books">← Back to books</a>
+<!-- Edit mode goes back to the book's own page; add mode goes back to the list -->
+@if (isEdit) {
+    <a class="back-link" [routerLink]="['/books', bookId]">← Back to the book</a>
+} @else {
+    <a class="back-link" routerLink="/books">← Back to books</a>
+}
 
+<!--
+  In edit mode, wait for the book before showing the form, so the user never sees (or saves) an empty form.
+  In add mode, loading() is false from the start, so the form shows straight away.
+-->
+@if (loading()) {
+    <p class="muted">Loading the book...</p>
+} @else if (notFound()) {
+    <p class="notice">We couldn't find that book. <a routerLink="/books">Browse all books</a></p>
+} @else {
 <section class="card form-card">
-    <h1>Add a new book ✍️</h1>
+    <h1>{{ isEdit ? 'Edit book ✏️' : 'Add a new book ✍️' }}</h1>
 
     <!--
       [formGroup]="form"     -> connect this <form> to the "form" object in book-form.ts
@@ -90,7 +104,8 @@
 
             <!-- Disabled while saving, so the same book can't be sent twice. The text changes while saving. -->
             <button class="btn btn-primary" type="submit" [disabled]="saving()">
-                {{ saving() ? 'Saving..' : 'Add book'}}
+                {{ saving() ? 'Saving..' : (isEdit ? 'Save changes' : 'Add book') }}
             </button>
     </form>
 </section>
+}
